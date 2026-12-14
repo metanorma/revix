@@ -1,0 +1,125 @@
+class RevisionHistory {
+  attribute revisions, Revision { cardinality 0..n }
+}
+
+class Revision {
+  attribute date, DateInfo { cardinality 0..n }
+  attribute edition, String
+  attribute contributor, Contributor { cardinality 0..n }
+  attribute amend, Amendment { cardinality 0..n }
+  attribute relation_type, Amendment { cardinality 0..n }
+}
+
+class DateInfo {
+  attribute type, String
+  attribute value, String
+}
+
+class Contributor {
+  attribute person, Person
+  attribute organization, Organization
+}
+
+class Amendment {
+  attribute description, String
+  attribute location, Location { cardinality 0..n }
+  attribute classification, Classification { cardinality 0..n }
+  attribute change, String { default: "modify" }
+}
+
+class Classification {
+  attribute tag, String
+  attribute value, String
+}
+
+class Location {
+  attribute value, String { render_nil true }
+  attribute type, String
+}
+
+class Name {
+  attribute abbreviation, String
+  attribute completename, String
+}
+
+class Organization {
+  attribute name, String
+  attribute subdivision, String
+  attribute abbreviation, String
+}
+
+class Person {
+  attribute name, Name
+}
+
+mapping xml RevisionHistory {
+  element "revision-history"
+  map_element "revision" revisions
+}
+
+mapping xml Revision {
+  element "revision"
+  map_element "date" date
+  map_element "edition" edition
+  map_element "contributor" contributor
+  map_element "amend" amend
+  map_element "relation" relation_type
+}
+
+mapping xml DateInfo {
+  element "date"
+  map_element "type" type
+  map_element "value" value
+}
+
+mapping xml Contributor {
+  element "contributor"
+  map_element "person" person
+  map_element "organization" organization
+}
+
+mapping xml Amendment {
+  element "amend"
+  map_element "description" description
+  map_element "location" location
+  map_element "classification" classification
+  map_element "change" change
+}
+
+mapping xml Classification {
+  element "classification"
+  map_element "tag" tag
+  map_element "value" value
+}
+
+mapping xml Location {
+  element "location"
+  map_content value
+  map_attribute "type" type
+}
+
+mapping xml Name {
+  element "name"
+  map_element "abbreviation" abbreviation
+  map_element "completename" completename
+}
+
+mapping xml Organization {
+  element "organization"
+  map_element "name" name
+  map_element "subdivision" subdivision
+  map_element "abbreviation" abbreviation
+}
+
+mapping xml Person {
+  element "person"
+  map_element "name" name
+}
+
+mapping key_value Revision {
+  map "date" date
+  map "edition" edition
+  map "contributor" contributor
+  map "amend" amend
+  map "relation" relation_type
+}

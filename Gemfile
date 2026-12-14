@@ -6,7 +6,7 @@ source "https://rubygems.org"
 gemspec
 
 gem "canon"
-gem "lutaml", "~> 0.12.0"
+gem "lutaml", github: "lutaml/lutaml", branch: "main"
 gem "rake"
 gem "rspec"
 gem "rubocop"
